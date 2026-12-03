@@ -1,0 +1,22 @@
+Error: expect(locator).toHaveText(expected) failed
+
+Locator:  getByRole('region', { name: 'Study schedule [681327543dad-w0-01]', exact: true }).getByRole('button', { name: 'Open Study schedule [681327543dad-w0-01]', exact: true })
+Expected: "Study schedule [681327543dad-w0-01]"
+Received: "study schedule [681327543dad-w0-01]"
+Timeout:  1500ms
+
+Call log:
+  - Expect "toHaveText" with timeout 1500ms
+  - waiting for getByRole('region', { name: 'Study schedule [681327543dad-w0-01]', exact: true }).getByRole('button', { name: 'Open Study schedule [681327543dad-w0-01]', exact: true })
+    5 × locator resolved to <button type="button" class="note-title-btn" data-action="open-note" data-note-id="note-mx7ge8pu-21vmcx" aria-label="Open Study schedule [681327543dad-w0-01]">…</button>
+      - unexpected value "study schedule [681327543dad-w0-01]"
+
+
+  27 |   const actual = await open.textContent();
+  28 |   await evidence(page, info, 'title-casing', { expected: title, actual });
+> 29 |   await expect(open).toHaveText(title);
+     |                      ^
+  30 | });
+  31 |
+  32 | // REQ-5.1: stale card palette causes a settings checkbox click to rebuild the dialog.
+    at C:\Users\Dyd\Documents\Codex\2026-12-03\d-code-trae-bwtest-cs3604-software\outputs\keep-whitebox\white-box.spec.ts:29:22

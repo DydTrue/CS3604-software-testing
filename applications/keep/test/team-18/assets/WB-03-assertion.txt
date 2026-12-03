@@ -1,0 +1,23 @@
+Error: expect(locator).toHaveText(expected) failed
+
+Locator: getByRole('region', { name: 'New note [6630b0724ff3-w2-03]', exact: true }).locator('.note-content')
+Timeout: 1500ms
+Expected: "First line
+Second line"
+Received: ""
+
+Call log:
+  - Expect "toHaveText" with timeout 1500ms
+  - waiting for getByRole('region', { name: 'New note [6630b0724ff3-w2-03]', exact: true }).locator('.note-content')
+    5 × locator resolved to <div class="note-content"></div>
+      - unexpected value ""
+
+
+  68 |   await evidence(page, info, 'create-content', { expected: 'First line\nSecond line', contentBeforeClose,
+  69 |     actual: await note(page, title).locator('.note-content').textContent() });
+> 70 |   await expect(note(page, title).locator('.note-content')).toHaveText('First line\nSecond line');
+     |                                                            ^
+  71 | });
+  72 |
+  73 |
+    at C:\Users\Dyd\Documents\Codex\2026-12-03\d-code-trae-bwtest-cs3604-software\outputs\keep-whitebox\white-box.spec.ts:70:60

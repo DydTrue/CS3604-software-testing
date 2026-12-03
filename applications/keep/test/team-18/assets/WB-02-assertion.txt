@@ -1,0 +1,22 @@
+Error: expect(locator).toBeChecked() failed
+
+Locator:  getByRole('dialog', { name: 'Settings', exact: true }).getByRole('checkbox', { name: 'Add new items to the bottom', exact: true })
+Expected: checked
+Received: unchecked
+Timeout:  1500ms
+
+Call log:
+  - Expect "toBeChecked" with timeout 1500ms
+  - waiting for getByRole('dialog', { name: 'Settings', exact: true }).getByRole('checkbox', { name: 'Add new items to the bottom', exact: true })
+    5 × locator resolved to <input type="checkbox" id="setting-add-bottom"/>
+      - unexpected value "unchecked"
+
+
+  48 |   await page.getByRole('menuitem', { name: 'Settings', exact: true }).click();
+  49 |   await evidence(page, info, 'settings-toggle', { expected, immediatelyAfterClick, actual: await option.isChecked() });
+> 50 |   await expect(option).toBeChecked({ checked: expected });
+     |                        ^
+  51 | });
+  52 |
+  53 | // REQ-2.2: opening the editor leaves settingsMenuOpen true; clicking Content replaces its focused node.
+    at C:\Users\Dyd\Documents\Codex\2026-12-03\d-code-trae-bwtest-cs3604-software\outputs\keep-whitebox\white-box.spec.ts:50:24
